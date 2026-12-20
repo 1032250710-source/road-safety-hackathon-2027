@@ -24,11 +24,7 @@ st.set_page_config(
 
 # ---------------- ANIMATED SMART CITY BACKGROUND ----------------
 
-gif_path = (
-    Path.home()
-    / "Downloads"
-    / "safecross_animated_background.gif"
-)
+gif_path = Path(__file__).parent / "safecross_animated_background.gif"
 
 if gif_path.is_file():
 
