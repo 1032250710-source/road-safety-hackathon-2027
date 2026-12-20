@@ -30,6 +30,10 @@ gif_path = Path(__file__).parent / "safecross_animated_background.gif"
 # Temporary deployment diagnostics
 st.write("App folder:", str(Path(__file__).parent))
 st.write("GIF exists:", gif_path.is_file())
+st.write(
+    "Files in deployed folder:",
+    [p.name for p in Path(__file__).parent.iterdir()]
+)
 
 if gif_path.is_file():
 
