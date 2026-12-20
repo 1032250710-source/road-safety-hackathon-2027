@@ -25,6 +25,11 @@ st.set_page_config(
 # ---------------- ANIMATED SMART CITY BACKGROUND ----------------
 
 gif_path = Path(__file__).parent / "safecross_animated_background.gif"
+st.write("App folder:", str(Path(__file__).parent))
+st.write("GIF exists:", gif_path.exists())
+st.write("Files in app folder:", [
+    p.name for p in Path(__file__).parent.iterdir()
+])
 
 if gif_path.is_file():
 
