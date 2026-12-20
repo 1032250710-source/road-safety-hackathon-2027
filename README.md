@@ -126,7 +126,7 @@ https://drive.google.com/file/d/1K_5WDvjY3dNcr3SOoLRInkZ-TXZFP6EP/view?usp=drive
 
 **Pitch deck:**
 
-"C:\Users\kritishanbhag\Downloads\Safe_Cross_Pitch_Deck.pptx"
+https://drive.google.com/file/d/1r1IqTgNc224Mwj1zn0mwY1miZVpBEFoC/view?usp=drive_link
 
 **Team:**
 
