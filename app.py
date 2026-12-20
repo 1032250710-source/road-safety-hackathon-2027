@@ -27,13 +27,18 @@ st.set_page_config(
 
 gif_path = Path(__file__).parent / "safecross_animated_background.gif"
 
-# Temporary deployment diagnostics
-st.write("App folder:", str(Path(__file__).parent))
-st.write("GIF exists:", gif_path.is_file())
-st.write(
-    "Files in deployed folder:",
-    [p.name for p in Path(__file__).parent.iterdir()]
-)
+st.write("GIF path:", repr(str(gif_path)))
+st.write("Path exists:", gif_path.exists())
+st.write("Is file:", gif_path.is_file())
+st.write("Is directory:", gif_path.is_dir())
+
+matching_files = [
+    (repr(p.name), p.is_file(), p.is_dir())
+    for p in Path(__file__).parent.iterdir()
+    if "safecross_animated" in p.name.lower()
+]
+
+st.write("Matching files:", matching_files)
 
 if gif_path.is_file():
 
