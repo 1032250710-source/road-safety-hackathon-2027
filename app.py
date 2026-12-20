@@ -24,19 +24,19 @@ st.set_page_config(
 
 # ---------------- ANIMATED SMART CITY BACKGROUND ----------------
 
+
 gif_path = Path(__file__).parent / "safecross_animated_background.gif"
+
+# Temporary deployment diagnostics
 st.write("App folder:", str(Path(__file__).parent))
-st.write("GIF exists:", gif_path.exists())
-st.write("Files in app folder:", [
-    p.name for p in Path(__file__).parent.iterdir()
-])
+st.write("GIF exists:", gif_path.is_file())
 
 if gif_path.is_file():
 
     try:
         gif_data = base64.b64encode(
             gif_path.read_bytes()
-        ).decode()
+        ).decode("utf-8")
 
         st.markdown(
             f"""
@@ -63,16 +63,14 @@ if gif_path.is_file():
             unsafe_allow_html=True
         )
 
-    except PermissionError:
-        st.warning(
-            "Windows is preventing access to the background GIF. "
-            "The dashboard will continue without the animation."
-        )
+    except OSError as error:
+        st.warning(f"Unable to read background GIF: {error}")
 
 else:
-    st.info("Animated background GIF was not found.")
-
-
+    st.warning(
+        "Animated background GIF was not found. "
+        "Please check that the GIF is included in the deployed project."
+    )
 
 # ---------------- DATABASE ----------------
 
